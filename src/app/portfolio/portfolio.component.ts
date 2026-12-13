@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ViewEncapsulation } from "@angular/core";
+import { AfterViewInit, Component, ViewEncapsulation, ChangeDetectionStrategy } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { AppService } from "../app.service";
 import { MenuComponent } from "../menu/menu.component";
@@ -9,6 +9,7 @@ import { COMPANIES } from "./companies";
   templateUrl: "./portfolio.component.html",
   styleUrl: "./portfolio.component.scss",
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [MenuComponent, RouterLink],
 })
 export class PortfolioComponent implements AfterViewInit {

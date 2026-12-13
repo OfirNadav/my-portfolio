@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import * as scrollReveal from 'src/lib/scrollReveal.min.js';
+import * as scrollReveal from '../lib/scrollReveal.min.js';
 
 declare const $: any;
 declare global {
