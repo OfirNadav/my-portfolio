@@ -1,16 +1,22 @@
-<div class="container-fluid portfolio-panel prx-b" id="header">
+<div class="container-fluid portfolio-panel" id="header">
   <div class="row">
     <div class="col-sm-4">
       <onv-menu></onv-menu>
     </div>
     <div class="col-sm-4">
-      <a routerLink="/"><img src="assets/img/logo.png" /></a>
+      <a routerLink="/"
+        ><img src="assets/img/logo.png" class="site-logo" alt="ONV, ofirnadav.com" width="600" height="306"
+      /></a>
     </div>
     <div class="col-sm-4 social no-space">
       <ul class="hde-social">
         <li>
-          <a href="https://www.linkedin.com/in/OfirNadav" target="_blank"
-            ><span class="socicon">j</span></a
+          <a
+            href="https://www.linkedin.com/in/OfirNadav"
+            target="_blank"
+            rel="noopener"
+            aria-label="Ofir Nadav on LinkedIn"
+            ><span class="socicon" aria-hidden="true">j</span></a
           >
         </li>
       </ul>
@@ -20,7 +26,7 @@
     <div class="col-sm-12">
       <div class="caption-sub">
         <h1 data-sr="enter top over 1s">Portfolio</h1>
-        <span data-sr="enter bottom over 1s">Projects</span>
+        <span data-sr="enter bottom over 1s">The companies I've worked with</span>
       </div>
     </div>
   </div>
@@ -28,89 +34,69 @@
 
 <div class="container-fluid zp">
   <div class="row">
-    <div class="col-sm-12 bgwhite no-space" id="body">
-      <div class="container wrap">
-        <p>&nbsp;</p>
-        <div class="row card" data-sr="enter bottom over 0.6s">
-          <div class="col-md-4">
-            <h1>Crimes Management</h1>
-            <p>Web app for Chicago police department to manage crimes.</p>
-            <p><strong>Functions</strong><br />HTML5 / CSS3 / AngularJS</p>
-            <p>&nbsp;</p>
-            <a href="//crimesMgmt.ofirnadav.com" target="_blank"
-              ><p class="ghost-button-sub">Visit Website</p></a
+    <div class="col-sm-12 no-space" id="body">
+      @for (company of companies; track company.name) {
+        <article class="company">
+          <div class="container company-inner">
+            <img
+              class="company-image"
+              data-sr="enter bottom over 0.6s vFactor 0.1"
+              [src]="company.image"
+              [alt]="company.name + ' website homepage'"
+              width="1440"
+              height="900"
+            />
+            <div
+              class="company-details"
+              data-sr="enter bottom over 0.6s vFactor 0.1"
             >
+              <p class="company-period">{{ company.period }}</p>
+              <h2>{{ company.name }}</h2>
+              <p class="company-role">{{ company.role }}</p>
+              <p>{{ company.summary }}</p>
+              <ul class="company-highlights">
+                @for (highlight of company.highlights; track highlight) {
+                  <li>{{ highlight }}</li>
+                }
+              </ul>
+              <h3>Functions</h3>
+              <ul class="company-functions">
+                @for (item of company.functions; track item) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+              <div class="company-links">
+                <a
+                  class="ghost-button-sub"
+                  [href]="company.website"
+                  target="_blank"
+                  rel="noopener"
+                  [attr.aria-label]="'Visit website: ' + company.name"
+                  >Visit Website</a
+                >
+                <a
+                  class="company-linkedin"
+                  [href]="company.linkedin"
+                  target="_blank"
+                  rel="noopener"
+                  [attr.aria-label]="company.name + ' on LinkedIn'"
+                  ><span class="sociconbot" aria-hidden="true">j</span></a
+                >
+              </div>
+            </div>
           </div>
-          <div class="col-md-8 m-img-top">
-            <img src="assets/img/web-crimes.jpg" class="img-responsive" />
-          </div>
-        </div>
-
-        <div class="row card" data-sr="enter bottom over 0.6s">
-          <div class="col-md-4">
-            <h1>KataRzis</h1>
-            <p>Web app for finding the next train.... Fast.</p>
-            <p>
-              <strong>Functions</strong><br />HTML5 / CSS3 / IONIC / AngularJS /
-              MongoDB / NodeJS
-            </p>
-            <p>&nbsp;</p>
-            <a href="//katarzis.ofirnadav.com/" target="_blank"
-              ><p class="ghost-button-sub">Visit Website</p></a
-            >
-          </div>
-          <div class="col-md-8 m-img-top">
-            <img src="assets/img/phone-katarzis.jpg" class="img-responsive" />
-          </div>
-        </div>
-
-        <div class="row card" data-sr="enter bottom over 0.6s">
-          <div class="col-md-4">
-            <h1>GameDevs</h1>
-            <p>
-              Free Online Games & Adventure. Play our fun & popular games! Play
-              for free and completely without ads!
-            </p>
-            <p><strong>Functions</strong><br />HTML5 / CSS3 / JS / AngularJS</p>
-            <p>&nbsp;</p>
-            <a href="//gameDevs.ofirnadav.com" target="_blank"
-              ><p class="ghost-button-sub">Visit Website</p></a
-            >
-          </div>
-          <div class="col-md-8 m-img-top">
-            <img src="assets/img/web-gamedevs.jpg" class="img-responsive" />
-          </div>
-        </div>
-
-        <div class="row card" data-sr="enter bottom over 0.6s">
-          <div class="col-md-4">
-            <h1>My Old Portfolio</h1>
-            <p>
-              My first and old portfolio. Write on vanilla javascript and pure
-              css
-            </p>
-            <p><strong>Functions</strong>: HTML5 / CSS / JS</p>
-            <p>&nbsp;</p>
-            <p class="ghost-button-sub">Offline</p>
-          </div>
-          <div class="col-md-8 m-img-top">
-            <img src="assets/img/web-oldPortfolio.jpg" class="img-responsive" />
-          </div>
-        </div>
-
-        <div class="clearfix"></div>
-      </div>
+        </article>
+      }
     </div>
     <div class="col-sm-12" id="call">
       <h1 data-sr="enter top over 1s">
-        <span>I'd like to share you with my </span>
+        <span>Want the full story?</span>
         <a
-          href="assets/docs/ONV-Resume.pdf"
+          href="assets/docs/2026%20Senior%20AI%20Developer%20CV.pdf"
           class="ghost-button"
           target="_blank"
           >CV</a
         >
-        &nbsp;
       </h1>
     </div>
   </div>

@@ -40,7 +40,7 @@ export class AppService {
     const elm = $('.element');
     if (elm.length > 0) {
       elm.typed({
-        strings: ['Full-Stack Developer'],
+        strings: ['Senior AI Developer'],
         typeSpeed: 70,
         showCursor: false
       });

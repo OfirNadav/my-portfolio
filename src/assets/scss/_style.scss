@@ -141,6 +141,24 @@ a:hover .glyphicon {
   position: relative;
 }
 
+.site-logo {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+}
+
+// Leave room for the menu button beside the logo.
+@media only screen and (max-width: 767px) {
+  .site-logo {
+    width: 200px;
+  }
+}
+
+// Keep the open menu above the page content.
+.navigation-is-open #header {
+  z-index: 3;
+}
+
 #header .caption {
   padding-top: 8%;
   z-index: 1;
@@ -557,7 +575,11 @@ input, textarea {
 }
 
 #body .profile {
+  width: 180px;
+  height: 180px;
   margin-top: -5em;
+  border: 4px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 #call {
