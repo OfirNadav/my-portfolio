@@ -6,6 +6,7 @@
 /out-tsc
 .history
 .angular
+.firebase/
 
 # dependencies
 /node_modules
